@@ -1,0 +1,185 @@
+{
+	"info": {
+		"_postman_id": "a9780b43-9b62-4fcf-8472-7b0f2095f329",
+		"name": "AksharAnvay Console API",
+		"description": "Postman Collection for AksharAnvay Console Central Application Management Backend with HMAC-SHA256 Request Signature Authentication (Single Header: X-Signature: {timestamp}:{hash}).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Automatic Single-Header HMAC Request Signature Generation",
+					"const secret = pm.collectionVariables.get('API_HMAC_SECRET') || pm.environment.get('API_HMAC_SECRET') || 'aksharanvay_hmac_secret_2026';",
+					"const timestamp = Math.floor(Date.now() / 1000).toString();",
+					"const path = '/' + pm.request.url.getPath().join('/');",
+					"const payload = timestamp + ':' + path;",
+					"const hash = CryptoJS.HmacSHA256(payload, secret).toString(CryptoJS.enc.Hex);",
+					"",
+					"pm.request.headers.upsert({",
+					"    key: 'X-Signature',",
+					"    value: timestamp + ':' + hash",
+					"});"
+				]
+			}
+		}
+	],
+	"item": [
+		{
+			"name": "Token API - Initial Device Launch",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"app_slug\": \"{{app_slug}}\",\n    \"device_id\": \"{{device_id}}\",\n    \"package_name\": \"{{package_name}}\",\n    \"developer_account\": \"AksharAnvay\",\n    \"platform\": \"android\",\n    \"app_version\": \"1.0.0\",\n    \"build_number\": 1,\n    \"environment\": \"production\",\n    \"os_version\": \"14\",\n    \"region\": \"IN\",\n    \"timezone\": \"+05:30\",\n    \"language\": \"en-IN\",\n    \"push_token\": \"sample_fcm_token_12345\",\n    \"push_token_type\": \"fcm_token\",\n    \"push_permission_status\": \"granted\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/token",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"token"
+					]
+				},
+				"description": "First time launch of a mobile application on an Android device. Registers device and returns Sanctum access token. Automatically signed with X-Signature."
+			},
+			"response": []
+		},
+		{
+			"name": "Token API - Subsequent Launch (App Open Increment)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"app_slug\": \"{{app_slug}}\",\n    \"device_id\": \"{{device_id}}\",\n    \"package_name\": \"{{package_name}}\",\n    \"developer_account\": \"AksharAnvay\",\n    \"platform\": \"android\",\n    \"app_version\": \"1.0.1\",\n    \"build_number\": 2,\n    \"environment\": \"production\",\n    \"os_version\": \"14\",\n    \"region\": \"IN\",\n    \"timezone\": \"+05:30\",\n    \"language\": \"en-IN\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/token",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"token"
+					]
+				},
+				"description": "Subsequent launch of the mobile app. Updates last seen timestamp and increments total_opens."
+			},
+			"response": []
+		},
+		{
+			"name": "Contact Us - Submit Support Inquiry (Mobile with Phone)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"app_slug\": \"{{app_slug}}\",\n    \"device_id\": \"{{device_id}}\",\n    \"source\": \"mobile\",\n    \"name\": \"Ramesh Patel\",\n    \"email\": \"ramesh@example.com\",\n    \"phone\": \"+91 98765 43210\",\n    \"subject\": \"Issue with multiplayer matchmaking\",\n    \"message\": \"Whenever I try to join an online game room, the screen freezes on loading.\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/contact-us",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"contact-us"
+					]
+				},
+				"description": "Submit a user inquiry, feedback or bug report from a mobile application including optional phone number and contact details."
+			},
+			"response": []
+		},
+		{
+			"name": "Contact Us - Submit Support Inquiry (Web Source)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"app_slug\": \"{{app_slug}}\",\n    \"device_id\": \"web-session-client-0099\",\n    \"source\": \"web\",\n    \"name\": \"Priya Sharma\",\n    \"email\": \"priya@example.com\",\n    \"phone\": \"+91 91234 56789\",\n    \"subject\": \"Feedback on game design\",\n    \"message\": \"I love the smooth animations and UI in the latest update! Great work team.\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/contact-us",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"contact-us"
+					]
+				},
+				"description": "Submit feedback originating from an official website or web portal with source set to web."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://app.aksharanvay.in"
+		},
+		{
+			"key": "API_HMAC_SECRET",
+			"value": "aksharanvay_hmac_secret_2026"
+		},
+		{
+			"key": "app_slug",
+			"value": "tic-tac-toe"
+		},
+		{
+			"key": "package_name",
+			"value": "in.aksharanvay.tictactoe"
+		},
+		{
+			"key": "device_id",
+			"value": "device-uuid-sample-12345"
+		}
+	]
+}
