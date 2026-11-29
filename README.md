@@ -209,7 +209,9 @@ xolo.signingSecret=your-development-secret
   `4xx` responses fail immediately.
 - The `device_id` is a private random UUID reused across launches and updates.
 - Returned access tokens are encrypted with an Android Keystore AES/GCM key.
-- Contact Us is single-attempt by design and retains the form on failure.
+- Contact Us is single-attempt by design. A successful submit shows an animated
+  confirmation, clears the form, and briefly locks the button against duplicate
+  sends; a failed submit keeps the entered text.
 
 ### Push notifications (Firebase Cloud Messaging)
 

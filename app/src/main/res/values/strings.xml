@@ -155,7 +155,9 @@
     <string name="contact_send">Send message</string>
     <string name="contact_sending">Sending\u2026</string>
     <string name="contact_sent">Message sent</string>
-    <string name="contact_success">Thanks \u2014 your message is on its way.</string>
+    <string name="contact_success_title">Message sent</string>
+    <string name="contact_success">Thanks for reaching out. Your message was submitted successfully.</string>
+    <string name="contact_success_announce">Message sent successfully.</string>
     <string name="contact_error">We could not send your message. Check your connection and try again.</string>
     <string name="contact_unavailable">The contact form is not configured in this build.</string>
     <string name="contact_missing_fields">Please fill in your name, email, subject and message.</string>

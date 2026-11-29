@@ -120,6 +120,10 @@ verified before the app is reported complete.
 - [x] Fields: name, email, optional phone, subject, message.
 - [x] Loading, success, and error states; prevent duplicate submissions; retain
       input on failure.
+- [x] Successful submission fades in a mint check-mark card, announces the
+      result to accessibility services, clears every field, and briefly disables
+      the button so a second tap cannot resend. Failed submissions keep the
+      entered text.
 - [x] Client-side validation for required fields and email format
       (`ContactValidatorTest`).
 - [ ] **Live backend verification** — blocked on the API base URL and signing
