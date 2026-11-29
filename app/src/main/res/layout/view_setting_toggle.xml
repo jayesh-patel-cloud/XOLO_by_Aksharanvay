@@ -33,7 +33,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <com.aksharanvay.xolo.ui.view.XoloSwitch
+        <in.aksharanvay.tictactoe.ui.view.XoloSwitch
             android:id="@+id/toggle_switch"
             android:layout_width="54dp"
             android:layout_height="34dp"

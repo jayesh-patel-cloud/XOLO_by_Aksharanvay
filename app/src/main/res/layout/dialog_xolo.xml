@@ -35,13 +35,13 @@
             android:layout_marginTop="24dp"
             android:orientation="horizontal">
 
-            <com.aksharanvay.xolo.ui.view.TactileButton
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
                 android:id="@+id/dialog_cancel"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_weight="1" />
 
-            <com.aksharanvay.xolo.ui.view.TactileButton
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
                 android:id="@+id/dialog_confirm"
                 android:layout_width="0dp"
                 android:layout_height="56dp"

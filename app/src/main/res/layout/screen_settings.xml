@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="?attr/xoloPaper">
 
-    <com.aksharanvay.xolo.ui.view.AmbientPlaygroundView
+    <in.aksharanvay.tictactoe.ui.view.AmbientPlaygroundView
         android:id="@+id/settings_ambient"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -59,13 +59,13 @@
                 android:letterSpacing="0.12"
                 android:text="@string/settings_section_feel" />
 
-            <com.aksharanvay.xolo.ui.view.ToggleRowView
+            <in.aksharanvay.tictactoe.ui.view.ToggleRowView
                 android:id="@+id/settings_sound"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" />
 
-            <com.aksharanvay.xolo.ui.view.ToggleRowView
+            <in.aksharanvay.tictactoe.ui.view.ToggleRowView
                 android:id="@+id/settings_vibration"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -79,7 +79,7 @@
                 android:letterSpacing="0.12"
                 android:text="@string/settings_section_look" />
 
-            <com.aksharanvay.xolo.ui.view.SegmentedControl
+            <in.aksharanvay.tictactoe.ui.view.SegmentedControl
                 android:id="@+id/settings_theme"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
@@ -101,7 +101,7 @@
                 android:letterSpacing="0.12"
                 android:text="@string/settings_section_opponent" />
 
-            <com.aksharanvay.xolo.ui.view.SegmentedControl
+            <in.aksharanvay.tictactoe.ui.view.SegmentedControl
                 android:id="@+id/settings_difficulty"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
@@ -115,28 +115,96 @@
                 android:layout_marginTop="6dp"
                 android:text="@string/difficulty_sub" />
 
-            <com.aksharanvay.xolo.ui.view.TactileButton
-                android:id="@+id/settings_reset"
+            <TextView
+                style="@style/Text.Xolo.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:letterSpacing="0.12"
+                android:text="@string/settings_section_support" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_rate"
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
-                android:layout_marginTop="26dp" />
+                android:layout_marginTop="8dp" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_share"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_contact"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_notifications"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp" />
 
             <TextView
-                android:id="@+id/settings_reset_sub"
+                style="@style/Text.Xolo.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:letterSpacing="0.12"
+                android:text="@string/settings_section_legal" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_privacy"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="8dp" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_terms"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                style="@style/Text.Xolo.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:letterSpacing="0.12"
+                android:text="@string/settings_section_data" />
+
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_delete"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/settings_delete_sub"
                 style="@style/Text.Xolo.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="@string/reset_scores_sub" />
+                android:text="@string/delete_all_data_sub" />
 
             <TextView
                 android:id="@+id/settings_version"
-                style="@style/Text.Xolo.Signature"
+                style="@style/Text.Xolo.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 android:gravity="center" />
+
+            <TextView
+                style="@style/Text.Xolo.Signature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/settings_brand" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

@@ -11,7 +11,7 @@
     android:paddingEnd="12dp"
     android:paddingBottom="12dp">
 
-    <com.aksharanvay.xolo.ui.view.MarkGlyphView
+    <in.aksharanvay.tictactoe.ui.view.MarkGlyphView
         android:id="@+id/turn_mark"
         android:layout_width="54dp"
         android:layout_height="54dp" />
@@ -39,7 +39,7 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <com.aksharanvay.xolo.ui.view.ThinkingIndicator
+    <in.aksharanvay.tictactoe.ui.view.ThinkingIndicator
         android:id="@+id/turn_thinking"
         android:layout_width="52dp"
         android:layout_height="28dp"

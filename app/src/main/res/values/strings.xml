@@ -78,13 +78,6 @@
     <string name="theme_dark">Dark</string>
     <string name="difficulty_title">Computer difficulty</string>
     <string name="difficulty_sub">Used when you start a new match</string>
-    <string name="reset_scores">Reset all game data</string>
-    <string name="reset_scores_sub">Clear every score and the current board</string>
-    <string name="reset_scores_dialog_title">Reset all game data?</string>
-    <string name="reset_scores_dialog_body">Every win, loss and draw for both modes will return to zero, and the current board will be cleared. This cannot be undone.</string>
-    <string name="reset">Reset</string>
-    <string name="cancel">Keep them</string>
-    <string name="reset_done">All game data reset.</string>
 
     <!-- About -->
     <string name="about_title">About XOLO</string>
@@ -125,4 +118,59 @@
     <string name="announce_win_x">X wins</string>
     <string name="announce_win_o">O wins</string>
     <string name="announce_draw">Draw</string>
+
+    <!-- Settings: support, legal and data -->
+    <string name="settings_section_support">Support</string>
+    <string name="settings_section_legal">Legal</string>
+    <string name="settings_section_data">Data</string>
+    <string name="rate_us">Rate XOLO</string>
+    <string name="share_app">Share XOLO</string>
+    <string name="contact_us">Contact us</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="terms">Terms &amp; conditions</string>
+    <string name="delete_all_data">Delete all data</string>
+    <string name="delete_all_data_sub">Remove progress, scores and preferences</string>
+    <string name="delete_all_data_dialog_title">Delete All Data?</string>
+    <string name="delete_all_data_dialog_body">This permanently removes locally saved progress, scores, preferences and app data. This cannot be undone. Data stored on our servers is not deleted. Your device ID and notification registration are kept so XOLO can keep reaching you.</string>
+    <string name="delete_data">Delete Data</string>
+    <string name="cancel_plain">Cancel</string>
+    <string name="version_build_format">Version %1$s (%2$d)</string>
+    <string name="settings_brand">BY AKSHARANVAY</string>
+    <string name="share_message">Play %1$s — a little tic-tac-toe game with a lot of play.\n%2$s</string>
+    <string name="no_browser">No app available to open this link.</string>
+
+    <!-- Contact Us -->
+    <string name="contact_title">Contact us</string>
+    <string name="contact_sub">Tell us what is on your mind</string>
+    <string name="contact_name_label">Name</string>
+    <string name="contact_name_hint">Your name</string>
+    <string name="contact_email_label">Email</string>
+    <string name="contact_email_hint">you@example.com</string>
+    <string name="contact_phone_label">Phone (optional)</string>
+    <string name="contact_phone_hint">+91 90000 00000</string>
+    <string name="contact_subject_label">Subject</string>
+    <string name="contact_subject_hint">What is this about?</string>
+    <string name="contact_message_label">Message</string>
+    <string name="contact_message_hint">Tell us a little more</string>
+    <string name="contact_send">Send message</string>
+    <string name="contact_sending">Sending\u2026</string>
+    <string name="contact_sent">Message sent</string>
+    <string name="contact_success">Thanks \u2014 your message is on its way.</string>
+    <string name="contact_error">We could not send your message. Check your connection and try again.</string>
+    <string name="contact_unavailable">The contact form is not configured in this build.</string>
+    <string name="contact_missing_fields">Please fill in your name, email, subject and message.</string>
+    <string name="contact_invalid_email">Please enter a valid email address.</string>
+    <string name="cd_rate">Rate XOLO on the Play Store</string>
+    <string name="cd_share">Share XOLO</string>
+    <string name="cd_contact">Contact XOLO support</string>
+    <string name="cd_privacy">Open the privacy policy</string>
+    <string name="cd_terms">Open the terms and conditions</string>
+    <string name="cd_delete">Delete all app data</string>
+
+    <string name="notification_channel_id" translatable="false">xolo_game_updates</string>
+    <string name="notification_channel_name">Game updates</string>
+    <string name="notification_channel_description">Scores, turns and important XOLO updates.</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_sub">Choose when XOLO can notify you</string>
+    <string name="cd_notifications">Open notification settings</string>
 </resources>
