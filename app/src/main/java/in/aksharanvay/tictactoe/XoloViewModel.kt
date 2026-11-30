@@ -60,6 +60,7 @@ class XoloViewModel(
         private set
 
     private var aiJob: Job? = null
+    private var autoRestartJob: Job? = null
 
     fun markSplashShown() {
         splashShown = true
@@ -67,11 +68,13 @@ class XoloViewModel(
 
     fun clearGame() {
         cancelAi()
+        cancelAutoRestart()
         _uiState.update { it.copy(game = null) }
     }
 
     fun startFriendGame() {
         cancelAi()
+        cancelAutoRestart()
         val settings = _uiState.value.settings
         val game = GameUiState(
             mode = GameMode.FRIEND,
@@ -88,6 +91,7 @@ class XoloViewModel(
 
     fun startComputerGame(playerMark: Mark, difficulty: Difficulty) {
         cancelAi()
+        cancelAutoRestart()
         val settings = _uiState.value.settings.copy(difficulty = difficulty)
         settingsRepository.save(settings)
 
@@ -118,6 +122,7 @@ class XoloViewModel(
     fun restartRound() {
         val game = _uiState.value.game ?: return
         cancelAi()
+        cancelAutoRestart()
         val fresh = GameEngine.newGame(Mark.X)
         val computerStarts = game.mode == GameMode.COMPUTER && game.computerMark == Mark.X
         val next = game.copy(
@@ -137,6 +142,7 @@ class XoloViewModel(
     fun newGame() {
         val game = _uiState.value.game ?: return
         cancelAi()
+        cancelAutoRestart()
         val scores = scoreRepository.reset(game.mode)
         val fresh = GameEngine.newGame(Mark.X)
         val computerStarts = game.mode == GameMode.COMPUTER && game.computerMark == Mark.X
@@ -188,7 +194,26 @@ class XoloViewModel(
             GameStatus.IN_PROGRESS -> _events.tryEmit(GameEvent.Placed(newState.board[index] ?: game.playerMark))
         }
 
-        if (computerTurn) scheduleComputerMove()
+        if (terminal) {
+            scheduleAutoRestart()
+        } else if (computerTurn) {
+            scheduleComputerMove()
+        }
+    }
+
+    private fun scheduleAutoRestart() {
+        autoRestartJob?.cancel()
+        autoRestartJob = viewModelScope.launch {
+            delay(AUTO_RESTART_DELAY_MS)
+            val currentGame = _uiState.value.game ?: return@launch
+            if (!currentGame.state.isOver) return@launch
+            restartRound()
+        }
+    }
+
+    private fun cancelAutoRestart() {
+        autoRestartJob?.cancel()
+        autoRestartJob = null
     }
 
     private fun scheduleComputerMove() {
@@ -225,6 +250,7 @@ class XoloViewModel(
     /** Clears every stored score and drops the active board in one step. */
     fun resetEverything() {
         cancelAi()
+        cancelAutoRestart()
         val scores = scoreRepository.resetAll()
         _uiState.update { it.copy(game = null, scores = scores) }
     }
@@ -289,6 +315,7 @@ class XoloViewModel(
 
     override fun onCleared() {
         cancelAi()
+        cancelAutoRestart()
         super.onCleared()
     }
 
@@ -314,5 +341,6 @@ class XoloViewModel(
 
     private companion object {
         const val THINK_DELAY_MS = 620L
+        const val AUTO_RESTART_DELAY_MS = 1400L
     }
 }
