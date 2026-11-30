@@ -273,7 +273,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Challenge the smart AI"
+                            android:text="Play solo against device"
                             android:textColor="?attr/xoloTextSecondary"
                             android:textSize="14sp" />
 
@@ -288,7 +288,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="12dp"
                             android:paddingBottom="4dp"
-                            android:text="AI BOT"
+                            android:text="VS COMPUTER"
                             android:textColor="?attr/xoloMint"
                             android:textSize="11sp" />
                     </LinearLayout>
