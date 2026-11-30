@@ -20,10 +20,8 @@ class SplashScreen(
     private val ambient = findViewById<AmbientPlaygroundView>(R.id.splash_ambient)
     private val logo = findViewById<ImageView>(R.id.splash_logo)
     private val wordmark = findViewById<TextView>(R.id.splash_wordmark)
-    private val signature = findViewById<TextView>(R.id.splash_signature)
     private val accent = findViewById<View>(R.id.splash_accent)
     private val tagline = findViewById<TextView>(R.id.splash_tagline)
-    private val publisher = findViewById<View>(R.id.splash_publisher)
 
     private var started = false
     private var logoFloat: ValueAnimator? = null
@@ -63,15 +61,9 @@ class SplashScreen(
             start()
         }
 
-        signature.animate()
-            .alpha(1f)
-            .setStartDelay(520L)
-            .setDuration(420L)
-            .start()
-
         accent.animate()
             .scaleX(1f)
-            .setStartDelay(700L)
+            .setStartDelay(560L)
             .setDuration(480L)
             .setInterpolator(DecelerateInterpolator())
             .start()
@@ -81,15 +73,6 @@ class SplashScreen(
             .translationY(0f)
             .setStartDelay(880L)
             .setDuration(520L)
-            .start()
-
-        publisher.animate()
-            .alpha(1f)
-            .scaleX(1f)
-            .scaleY(1f)
-            .setStartDelay(1040L)
-            .setDuration(560L)
-            .setInterpolator(OvershootInterpolator(1.4f))
             .start()
 
         postDelayed(finishRunnable, SPLASH_DURATION)
