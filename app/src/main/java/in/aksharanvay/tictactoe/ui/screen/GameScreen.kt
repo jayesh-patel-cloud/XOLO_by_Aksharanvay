@@ -70,15 +70,16 @@ class GameScreen(
             context.getString(R.string.choose_x),
             context.getString(R.string.choose_x_sub),
             Mark.X,
-            palette.solar
+            palette.lilac
         )
         setupO.setMode(
             context.getString(R.string.choose_o),
             context.getString(R.string.choose_o_sub),
             Mark.O,
-            palette.mint
+            palette.butter
         )
-        setupStart.setAction(context.getString(R.string.setup_start), palette.solar, R.drawable.ic_play)
+        val greenColor = 0xFF27AE60.toInt()
+        setupStart.setAction(context.getString(R.string.setup_start), greenColor, R.drawable.ic_play)
         setupDifficulty.setAccent(palette.mint)
 
         findViewById<ImageButton>(R.id.game_back).apply {
