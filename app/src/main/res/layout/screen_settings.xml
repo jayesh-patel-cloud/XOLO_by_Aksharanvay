@@ -97,28 +97,6 @@
                 style="@style/Text.Xolo.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:letterSpacing="0.12"
-                android:text="@string/settings_section_opponent" />
-
-            <in.aksharanvay.tictactoe.ui.view.SegmentedControl
-                android:id="@+id/settings_difficulty"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp" />
-
-            <TextView
-                android:id="@+id/settings_difficulty_sub"
-                style="@style/Text.Xolo.Caption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/difficulty_sub" />
-
-            <TextView
-                style="@style/Text.Xolo.Caption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
                 android:letterSpacing="0.12"
                 android:text="@string/settings_section_support" />
@@ -190,6 +168,12 @@
                 android:gravity="center"
                 android:text="@string/delete_all_data_sub" />
 
+            <in.aksharanvay.tictactoe.ui.view.TactileButton
+                android:id="@+id/settings_about"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp" />
+
             <TextView
                 android:id="@+id/settings_version"
                 style="@style/Text.Xolo.Caption"
@@ -197,14 +181,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 android:gravity="center" />
-
-            <TextView
-                style="@style/Text.Xolo.Signature"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="@string/settings_brand" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

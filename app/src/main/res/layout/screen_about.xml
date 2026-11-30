@@ -52,22 +52,43 @@
                 android:text="@string/brand_wordmark"
                 android:textSize="52sp" />
 
-            <TextView
-                style="@style/Text.Xolo.Signature"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/brand_signature" />
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_chip"
+                android:gravity="center_vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_spark"
+                    android:tint="?attr/xoloSolar" />
+
+                <TextView
+                    style="@style/Text.Xolo.Signature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/brand_signature"
+                    android:textColor="?attr/xoloTextPrimary"
+                    android:textSize="11sp" />
+            </LinearLayout>
 
             <TextView
                 style="@style/Text.Xolo.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="14dp"
                 android:gravity="center"
                 android:text="@string/tagline"
                 android:textColor="?attr/xoloTextPrimary"
-                android:textSize="20sp" />
+                android:textSize="18sp" />
 
             <View
                 android:layout_width="54dp"
@@ -84,53 +105,19 @@
                 android:maxWidth="340dp"
                 android:text="@string/about_body" />
 
-            <FrameLayout
-                android:id="@+id/about_publisher"
-                android:layout_width="148dp"
-                android:layout_height="148dp"
-                android:layout_marginTop="30dp"
-                android:background="@drawable/bg_brand_plaque"
-                android:clipToOutline="true"
-                android:elevation="10dp">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="@string/cd_publisher_logo"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/logo_aksharanvay" />
-            </FrameLayout>
-
-            <TextView
-                style="@style/Text.Xolo.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center"
-                android:text="@string/developed_by"
-                android:textSize="16sp" />
-
             <TextView
                 android:id="@+id/about_version"
                 style="@style/Text.Xolo.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="28dp"
                 android:gravity="center" />
-
-            <TextView
-                style="@style/Text.Xolo.Caption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                android:text="@string/about_design" />
 
             <TextView
                 style="@style/Text.Xolo.Signature"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
+                android:layout_marginTop="22dp"
                 android:gravity="center"
                 android:text="@string/about_thanks" />
         </LinearLayout>

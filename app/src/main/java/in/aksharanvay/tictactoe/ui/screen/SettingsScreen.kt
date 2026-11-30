@@ -8,7 +8,6 @@ import `in`.aksharanvay.tictactoe.BuildConfig
 import `in`.aksharanvay.tictactoe.R
 import `in`.aksharanvay.tictactoe.XoloViewModel
 import `in`.aksharanvay.tictactoe.data.ThemeMode
-import `in`.aksharanvay.tictactoe.game.Difficulty
 import `in`.aksharanvay.tictactoe.ui.XoloNavigator
 import `in`.aksharanvay.tictactoe.ui.state.XoloUiState
 import `in`.aksharanvay.tictactoe.ui.view.AmbientPlaygroundView
@@ -29,7 +28,6 @@ class SettingsScreen(
     private val sound = findViewById<ToggleRowView>(R.id.settings_sound)
     private val vibration = findViewById<ToggleRowView>(R.id.settings_vibration)
     private val theme = findViewById<SegmentedControl>(R.id.settings_theme)
-    private val difficulty = findViewById<SegmentedControl>(R.id.settings_difficulty)
     private val rate = findViewById<TactileButton>(R.id.settings_rate)
     private val share = findViewById<TactileButton>(R.id.settings_share)
     private val contact = findViewById<TactileButton>(R.id.settings_contact)
@@ -37,6 +35,7 @@ class SettingsScreen(
     private val privacy = findViewById<TactileButton>(R.id.settings_privacy)
     private val terms = findViewById<TactileButton>(R.id.settings_terms)
     private val delete = findViewById<TactileButton>(R.id.settings_delete)
+    private val about = findViewById<TactileButton>(R.id.settings_about)
     private val version = findViewById<TextView>(R.id.settings_version)
 
     init {
@@ -46,7 +45,6 @@ class SettingsScreen(
             navigator.goHome()
         }
         theme.setAccent(palette.lilac)
-        difficulty.setAccent(palette.mint)
         rate.setAction(context.getString(R.string.rate_us), palette.butter, R.drawable.ic_star)
         share.setAction(context.getString(R.string.share_app), palette.mint, R.drawable.ic_share)
         contact.setAction(context.getString(R.string.contact_us), palette.lilac, R.drawable.ic_mail)
@@ -54,6 +52,7 @@ class SettingsScreen(
         privacy.setAction(context.getString(R.string.privacy_policy), palette.mint, R.drawable.ic_shield)
         terms.setAction(context.getString(R.string.terms), palette.butter, R.drawable.ic_document)
         delete.setAction(context.getString(R.string.delete_all_data), palette.solar, R.drawable.ic_delete)
+        about.setAction(context.getString(R.string.about), palette.lilac, R.drawable.ic_info)
         version.text = context.getString(
             R.string.version_build_format,
             BuildConfig.VERSION_NAME,
@@ -83,6 +82,10 @@ class SettingsScreen(
         terms.setOnClickListener {
             navigator.tapFeedback()
             navigator.openUrl(AppConfig.TERMS_URL)
+        }
+        about.setOnClickListener {
+            navigator.tapFeedback()
+            navigator.goAbout()
         }
         delete.setOnClickListener {
             navigator.tapFeedback()
@@ -127,19 +130,6 @@ class SettingsScreen(
         theme.onSelected = { index ->
             viewModel.setTheme(ThemeMode.values()[index])
             navigator.applyTheme()
-        }
-
-        difficulty.setOptions(
-            listOf(
-                context.getString(R.string.difficulty_easy),
-                context.getString(R.string.difficulty_medium),
-                context.getString(R.string.difficulty_hard)
-            ),
-            state.settings.difficulty.ordinal
-        )
-        difficulty.onSelected = { index ->
-            viewModel.setDifficulty(Difficulty.values()[index])
-            navigator.tapFeedback()
         }
     }
 

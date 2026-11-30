@@ -81,8 +81,8 @@
 
     <!-- About -->
     <string name="about_title">About XOLO</string>
-    <string name="about_body">XOLO is a small, tactile tic-tac-toe game built by AKSHARANVAY. Two players, one device, or a computer that is happy to take its time.</string>
-    <string name="developed_by">Developed by AKSHARANVAY</string>
+    <string name="about_body">XOLO is a small, tactile tic-tac-toe game. Two players, one device, or a computer that is happy to take its time.</string>
+    <string name="developed_by">XOLO</string>
     <string name="version_format">Version %1$s</string>
     <string name="about_design">Designed and built in-house. No ads, no tracking, no internet required.</string>
     <string name="about_thanks">A Little Game. A Lot of Play.</string>
