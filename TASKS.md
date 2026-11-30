@@ -176,6 +176,24 @@ verified before the app is reported complete.
 - [ ] On-device walkthrough of every screen and both themes.
 - [ ] Offline/error-state walkthrough once networking is live.
 
+## 10. Requested Features (Current Iteration)
+
+### Feature 1: Automatic Game Restart — VS Friends & VS Bot
+- [ ] Schedule automatic restart upon game completion (Player X win, Player O win, or Draw).
+- [ ] Apply to both VS Friends and VS Computer modes.
+- [ ] Preserve game mode, player mark, difficulty level, and settings.
+- [ ] Ensure winner/draw result and score tracking are registered before resetting.
+- [ ] Provide smooth board transition when resetting.
+- [ ] Prevent multiple resets or race conditions (cancellation on back/new game/new mode).
+- [ ] Verify both win and draw scenarios on device/emulator.
+
+### Feature 2: Home Screen — Replace Third Card with Large XOLO Title
+- [ ] Remove existing third card from Home screen layout.
+- [ ] Display `XOLO` in large, bold, prominent typography at the top.
+- [ ] Display two prominent cards below: "Play with friend" and "Play with computer".
+- [ ] Effective space distribution adhering to purple/lavender visual identity and theme.
+- [ ] Verify layout balance and aesthetics on emulator.
+
 ---
 
 ## Owner inputs
