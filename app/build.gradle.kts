@@ -44,12 +44,12 @@ android {
     // `in` is a reserved Kotlin keyword, so Kotlin source escapes it as `in`;
     // the compiled namespace and installed applicationId are identical.
     namespace = "in.aksharanvay.tictactoe"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "in.aksharanvay.tictactoe"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 

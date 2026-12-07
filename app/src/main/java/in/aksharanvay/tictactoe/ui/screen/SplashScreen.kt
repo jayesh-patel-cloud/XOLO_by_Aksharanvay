@@ -25,6 +25,7 @@ class SplashScreen(
 
     private var started = false
     private var logoFloat: ValueAnimator? = null
+    private var spacingAnimator: ValueAnimator? = null
     private val finishRunnable = Runnable { onFinished() }
 
     override fun onShown() {
@@ -54,7 +55,7 @@ class SplashScreen(
             .setInterpolator(DecelerateInterpolator())
             .start()
 
-        ValueAnimator.ofFloat(0.32f, 0.12f).apply {
+        spacingAnimator = ValueAnimator.ofFloat(0.32f, 0.12f).apply {
             duration = 900L
             startDelay = 220L
             addUpdateListener { wordmark.letterSpacing = it.animatedValue as Float }
@@ -102,6 +103,8 @@ class SplashScreen(
         removeCallbacks(finishRunnable)
         logoFloat?.cancel()
         logoFloat = null
+        spacingAnimator?.cancel()
+        spacingAnimator = null
         super.onDetachedFromWindow()
     }
 
