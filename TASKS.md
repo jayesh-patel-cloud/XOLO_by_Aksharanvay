@@ -10,16 +10,15 @@ verified before the app is reported complete.
 - `- [x]` implemented **and** verified by a build, unit test, or on-device run.
 - `N/A` not applicable; the reason is recorded inline.
 
-**Current baseline (verified 2026-11-29)**
+**Current baseline (verified 2026-12-07)**
 
-- Unit tests: **68 passed, 0 failed**.
-- Lint: **0 errors, 101 warnings** (mostly pre-existing icon/overdraw notes).
-- Debug build: **SUCCESSFUL**.
-- Release build: **SUCCESSFUL** (R8 + resource shrinking).
-- Release APK: **1,313,450 bytes**, signed with APK Signature Scheme v2.
+- Unit tests: **68 passed, 0 failed** (`0 errors, 0 skipped`).
+- Lint: **0 errors, 122 warnings** (no blocking errors).
+- Debug & Release builds: **SUCCESSFUL** (R8 + resource shrinking, `compileSdk = 36`, `targetSdk = 36`).
+- Release App Bundle (`.aab`): **Generated & signed** (`release/XOLO-v1.0.0-release.aab`).
+- Release APK: **Signed** (`release/XOLO-v1.0.0-release.apk`).
 - Application ID: **`in.aksharanvay.tictactoe`**.
-- Physical device: **none attached** (`adb devices` empty) — all on-device
-  checks remain pending.
+- Emulator verification: **Verified** on API 37 emulator (`emulator-5554`); physical Android device testing still required before production rollout.
 
 ---
 
@@ -149,17 +148,14 @@ verified before the app is reported complete.
 
 ## 8. Google Play release checklist
 
-- [ ] Recheck current Play policies and required target SDK.
-- [ ] Validate 64-bit and 16 KB page-size compatibility.
+- [x] Recheck current Play policies and raise `compileSdk` / `targetSdk` to `36` (Android 16).
+- [x] Validate 64-bit and 16 KB page-size compatibility (pure Kotlin/Java; no custom native `.so` libraries).
 - [ ] Test the signed release build on a physical device.
-- [x] Produce a signed `.aab`/APK locally; signing keys remain untracked.
-- [ ] Prepare 512×512 icon, 1024×500 feature graphic, genuine screenshots,
-      descriptions, and support details.
-- [ ] Complete Data safety, ads, content rating, target audience, and account
-      deletion/permission declarations.
-- [ ] Verify production API URL, authentication, responses, legal links, and
-      privacy/deletion handling.
-- **Blocked:** production API configuration and live backend verification.
+- [x] Produce a signed `.aab` (`release/XOLO-v1.0.0-release.aab`) and APK locally; signing keys remain untracked.
+- [x] Prepare 512×512 icon, 1024×500 feature graphic, genuine framed screenshots, descriptions, and metadata (`play_store_assets/`, `PLAY_STORE_LISTING.md`).
+- [ ] Complete Data safety, ads, content rating, target audience, and account deletion/permission declarations in Play Console.
+- [ ] Verify production API URL, authentication (rotate exposed dev secret), responses, legal links, and privacy/deletion handling.
+- **Blocked:** production backend verification and physical Android device testing.
 
 ## 9. XOLO app-specific features (existing)
 
@@ -179,20 +175,20 @@ verified before the app is reported complete.
 ## 10. Requested Features (Current Iteration)
 
 ### Feature 1: Automatic Game Restart — VS Friends & VS Bot
-- [ ] Schedule automatic restart upon game completion (Player X win, Player O win, or Draw).
-- [ ] Apply to both VS Friends and VS Computer modes.
-- [ ] Preserve game mode, player mark, difficulty level, and settings.
-- [ ] Ensure winner/draw result and score tracking are registered before resetting.
-- [ ] Provide smooth board transition when resetting.
-- [ ] Prevent multiple resets or race conditions (cancellation on back/new game/new mode).
-- [ ] Verify both win and draw scenarios on device/emulator.
+- [x] Schedule automatic restart upon game completion (Player X win, Player O win, or Draw).
+- [x] Apply to both VS Friends and VS Computer modes.
+- [x] Preserve game mode, player mark, difficulty level, and settings.
+- [x] Ensure winner/draw result and score tracking are registered before resetting.
+- [x] Provide smooth board transition when resetting.
+- [x] Prevent multiple resets or race conditions (cancellation on back/new game/new mode).
+- [x] Verify both win and draw scenarios on emulator.
 
 ### Feature 2: Home Screen — Replace Third Card with Large XOLO Title
-- [ ] Remove existing third card from Home screen layout.
-- [ ] Display `XOLO` in large, bold, prominent typography at the top.
-- [ ] Display two prominent cards below: "Play with friend" and "Play with computer".
-- [ ] Effective space distribution adhering to purple/lavender visual identity and theme.
-- [ ] Verify layout balance and aesthetics on emulator.
+- [x] Remove existing third card from Home screen layout.
+- [x] Display `XOLO` in large, bold, prominent typography at the top.
+- [x] Display two prominent cards below: "Play with friend" and "Play with computer".
+- [x] Effective space distribution adhering to purple/lavender visual identity and theme.
+- [x] Verify layout balance and aesthetics on emulator.
 
 ---
 
