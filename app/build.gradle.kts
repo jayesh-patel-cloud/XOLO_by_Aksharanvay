@@ -22,7 +22,8 @@ val keystoreProperties = Properties().apply {
  *   xolo.apiBaseUrl            shared fallback for both build types
  *   xolo.apiBaseUrl.debug      debug override (defaults to the local Postman host)
  *   xolo.apiBaseUrl.release    release override (must be HTTPS)
- *   xolo.signingSecret         development-only X-Signature secret (debug builds)
+ *   xolo.signingSecret         development-only X-Signature secret (debug builds only)
+ *   xolo.signingSecret.release optional release signing secret (defaults to empty)
  */
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
@@ -121,7 +122,7 @@ android {
                 localConfig("xolo.apiBaseUrl", "https://app.aksharanvay.in")
             )
             buildConfigField("String", "API_BASE_URL", buildConfigString(releaseBaseUrl))
-            val releaseSecret = localConfig("xolo.signingSecret", "aksharanvay_hmac_secret_2026")
+            val releaseSecret = localConfig("xolo.signingSecret.release")
             buildConfigField("String", "API_SIGNING_SECRET", buildConfigString(releaseSecret))
         }
     }

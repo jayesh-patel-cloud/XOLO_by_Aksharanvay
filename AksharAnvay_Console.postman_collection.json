@@ -12,7 +12,7 @@
 				"type": "text/javascript",
 				"exec": [
 					"// Automatic Single-Header HMAC Request Signature Generation",
-					"const secret = pm.collectionVariables.get('API_HMAC_SECRET') || pm.environment.get('API_HMAC_SECRET') || 'aksharanvay_hmac_secret_2026';",
+					"const secret = pm.collectionVariables.get('API_HMAC_SECRET') || pm.environment.get('API_HMAC_SECRET') || '';",
 					"const timestamp = Math.floor(Date.now() / 1000).toString();",
 					"const path = '/' + pm.request.url.getPath().join('/');",
 					"const payload = timestamp + ':' + path;",
@@ -167,7 +167,7 @@
 		},
 		{
 			"key": "API_HMAC_SECRET",
-			"value": "aksharanvay_hmac_secret_2026"
+			"value": ""
 		},
 		{
 			"key": "app_slug",
