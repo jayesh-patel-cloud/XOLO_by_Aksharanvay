@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Preserve only the anonymous device_id across reinstalls when Auto Backup is enabled.
+         Game settings, scores, auth tokens, push tokens, and caches remain excluded. -->
+    <include domain="sharedpref" path="xolo_identity.xml" />
+</full-backup-content>

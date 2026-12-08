@@ -29,6 +29,7 @@ object AppConfig {
      * value because AGENTS.md forbids embedding a production shared secret.
      */
     val API_SIGNING_SECRET: String = BuildConfig.API_SIGNING_SECRET
+    val API_KEY: String = BuildConfig.API_KEY
 
     val PRIVACY_POLICY_URL: String = BuildConfig.PRIVACY_POLICY_URL
     val TERMS_URL: String = BuildConfig.TERMS_URL

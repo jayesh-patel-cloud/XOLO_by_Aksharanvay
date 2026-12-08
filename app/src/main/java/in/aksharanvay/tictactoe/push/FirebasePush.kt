@@ -31,7 +31,8 @@ object FirebasePush {
     fun snapshot(context: Context, store: PushTokenStore): PushSnapshot {
         val status = PushPermission.status(context, store)
         store.savePermissionStatus(status)
-        return PushSnapshot(store.token(), PushTokenStore.TOKEN_TYPE, status)
+        val token = store.token()
+        return PushSnapshot(token, if (token != null) PushTokenStore.TOKEN_TYPE else null, status)
     }
 
     /** Blocking; only call from a background dispatcher. */

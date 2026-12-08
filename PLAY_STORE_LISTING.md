@@ -73,8 +73,8 @@ Have feedback or questions? Use the built-in Contact Us form right inside Settin
 | **Tags (up to 5)** | `Tic-Tac-Toe`, `Board`, `Offline`, `Two Player`, `Casual` |
 | **Free or Paid** | `Free` |
 | **In-App Purchases / Ads** | `No` (No ads, no billing, no IAP) |
-| **Website** | `https://aksharanvay.in` |
-| **Support Email** | `<your verified AksharAnvay support email>` |
+| **Website** | `https://www.aksharanvay.in` |
+| **Support Email** | `<your verified AksharAnvay support email>` *(Pending owner fill-in)* |
 | **Privacy Policy URL** | `https://app.aksharanvay.in/legal/tic-tac-toe/privacy-policy` |
 | **Terms of Service URL** | `https://app.aksharanvay.in/legal/tic-tac-toe/terms-of-service` |
 
@@ -126,8 +126,10 @@ Ensure your live Privacy Policy matches every item below:
 ## 6. Release Build & Upload Commands
 
 Before generating your final production `.aab`:
-1. Ensure production backend authentication (`xolo.signingSecret.release` or finalized server auth scheme) is configured per `AGENTS.md` without committing secrets to Git.
-2. Verify `release/` build & unit tests:
+1. Ensure production backend authentication (`xolo.signingSecret.release` in `local.properties` or finalized server auth scheme) is configured per `AGENTS.md` without committing secrets to Git (replace the current shared placeholder value before release).
+2. Update hosted legal pages on `https://app.aksharanvay.in/legal/tic-tac-toe/*` per `docs/PRIVACY_AND_TERMS_AUDIT.md`.
+3. Fill in `<your verified AksharAnvay support email>` in Section 3 above and in Play Console.
+4. Verify `release/` build & unit tests:
    ```bash
    ./gradlew :app:testDebugUnitTest :app:bundleRelease
    ```

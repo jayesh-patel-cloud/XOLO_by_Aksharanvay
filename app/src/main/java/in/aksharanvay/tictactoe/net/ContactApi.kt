@@ -10,6 +10,7 @@ import java.io.IOException
 class ContactApi(
     private val baseUrl: String = AppConfig.API_BASE_URL,
     private val secret: String = AppConfig.API_SIGNING_SECRET,
+    private val apiKey: String = AppConfig.API_KEY,
     private val transport: HttpTransport = UrlConnectionTransport(),
     private val nowSeconds: () -> Long = { System.currentTimeMillis() / 1_000L }
 ) {
@@ -20,11 +21,12 @@ class ContactApi(
         }
 
         val timestamp = nowSeconds()
-        val headers = mapOf(
-            "Accept" to "application/json",
-            "Content-Type" to "application/json",
-            "X-Signature" to RequestSigner.header(secret, timestamp, AppConfig.CONTACT_PATH)
-        )
+        val headers = buildMap {
+            put("Accept", "application/json")
+            put("Content-Type", "application/json")
+            if (apiKey.isNotBlank()) put("X-Api-Key", apiKey)
+            put("X-Signature", RequestSigner.header(secret, timestamp, AppConfig.CONTACT_PATH))
+        }
 
         return try {
             val response = transport.post(

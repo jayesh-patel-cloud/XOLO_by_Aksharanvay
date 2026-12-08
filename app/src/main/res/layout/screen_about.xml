@@ -106,6 +106,25 @@
                 android:text="@string/about_body" />
 
             <TextView
+                android:id="@+id/about_website"
+                style="@style/Text.Xolo.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_chip"
+                android:clickable="true"
+                android:contentDescription="@string/cd_about_website"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:paddingStart="18dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="10dp"
+                android:text="@string/about_website_url"
+                android:textColor="?attr/xoloMint" />
+
+            <TextView
                 android:id="@+id/about_version"
                 style="@style/Text.Xolo.Caption"
                 android:layout_width="match_parent"

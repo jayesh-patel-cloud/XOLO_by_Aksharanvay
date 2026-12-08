@@ -85,6 +85,8 @@
     <string name="developed_by">XOLO</string>
     <string name="version_format">Version %1$s</string>
     <string name="about_design">Designed and built in-house. No ads, no tracking, no internet required.</string>
+    <string name="about_website_url" translatable="false">https://www.aksharanvay.in</string>
+    <string name="cd_about_website">Open AksharAnvay website</string>
     <string name="about_thanks">A Little Game. A Lot of Play.</string>
 
     <!-- Dialogs -->

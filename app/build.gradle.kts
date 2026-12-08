@@ -73,6 +73,7 @@ android {
             buildConfigString("https://app.aksharanvay.in/legal/tic-tac-toe/terms-of-service")
         )
         buildConfigField("String", "API_BASE_URL", buildConfigString(""))
+        buildConfigField("String", "API_KEY", buildConfigString(""))
         buildConfigField("String", "API_SIGNING_SECRET", buildConfigString(""))
     }
 
@@ -102,6 +103,11 @@ android {
             buildConfigField("String", "API_BASE_URL", buildConfigString(debugBaseUrl))
             buildConfigField(
                 "String",
+                "API_KEY",
+                buildConfigString(localConfig("xolo.apiKey"))
+            )
+            buildConfigField(
+                "String",
                 "API_SIGNING_SECRET",
                 buildConfigString(localConfig("xolo.signingSecret"))
             )
@@ -122,6 +128,8 @@ android {
                 localConfig("xolo.apiBaseUrl", "https://app.aksharanvay.in")
             )
             buildConfigField("String", "API_BASE_URL", buildConfigString(releaseBaseUrl))
+            val releaseApiKey = localConfig("xolo.apiKey.release", localConfig("xolo.apiKey"))
+            buildConfigField("String", "API_KEY", buildConfigString(releaseApiKey))
             val releaseSecret = localConfig("xolo.signingSecret.release")
             buildConfigField("String", "API_SIGNING_SECRET", buildConfigString(releaseSecret))
         }

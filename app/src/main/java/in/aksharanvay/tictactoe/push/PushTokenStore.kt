@@ -26,8 +26,14 @@ class PushTokenStore(private val store: KeyValueStore) {
 
     fun markAsked() = store.putBoolean(KEY_ASKED, true)
 
-    fun snapshot(permissionStatus: String = permissionStatus()): PushSnapshot =
-        PushSnapshot(token(), TOKEN_TYPE, permissionStatus)
+    fun snapshot(permissionStatus: String = permissionStatus()): PushSnapshot {
+        val currentToken = token()
+        return PushSnapshot(
+            currentToken,
+            if (currentToken != null) TOKEN_TYPE else null,
+            permissionStatus
+        )
+    }
 
     fun clear() = store.clear()
 

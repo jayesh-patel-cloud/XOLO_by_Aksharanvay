@@ -12,6 +12,7 @@ class ApiException(val statusCode: Int) : Exception("HTTP $statusCode")
 class TokenApi(
     private val baseUrl: String = AppConfig.API_BASE_URL,
     private val secret: String = AppConfig.API_SIGNING_SECRET,
+    private val apiKey: String = AppConfig.API_KEY,
     private val transport: HttpTransport = UrlConnectionTransport(),
     private val maxAttempts: Int = 3,
     private val retryDelayMs: Long = 1_200L,
@@ -29,11 +30,12 @@ class TokenApi(
 
         repeat(maxAttempts) { attempt ->
             val timestamp = nowSeconds()
-            val headers = mapOf(
-                "Accept" to "application/json",
-                "Content-Type" to "application/json",
-                "X-Signature" to RequestSigner.header(secret, timestamp, AppConfig.TOKEN_PATH)
-            )
+            val headers = buildMap {
+                put("Accept", "application/json")
+                put("Content-Type", "application/json")
+                if (apiKey.isNotBlank()) put("X-Api-Key", apiKey)
+                put("X-Signature", RequestSigner.header(secret, timestamp, AppConfig.TOKEN_PATH))
+            }
 
             try {
                 val response = transport.post(url, headers, body)

@@ -49,9 +49,12 @@ class MainActivity : ComponentActivity(), XoloNavigator {
     private lateinit var host: FrameLayout
     private lateinit var pushStore: PushTokenStore
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
+    private lateinit var tokenRegistrar: TokenRegistrar
 
     private var currentScreen: XoloScreen? = null
     private var screenKey: String = KEY_HOME
+    private var wasStopped = false
+    private var recreatingForTheme = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val settingsPreferences = applicationContext.getSharedPreferences(
@@ -102,13 +105,14 @@ class MainActivity : ComponentActivity(), XoloNavigator {
             notificationPermissionLauncher.launch(PushPermission.POST_NOTIFICATIONS)
         }
 
-        TokenRegistrar(
+        tokenRegistrar = TokenRegistrar(
             deviceIdStore = deviceIdStore,
             tokenApi = TokenApi(),
             tokenStore = SecureTokenStore(applicationContext),
             deviceInfo = DeviceInfo.fromAndroid(),
             pushSnapshot = { FirebasePush.snapshotBlocking(applicationContext, pushStore) }
-        ).registerOnColdLaunch()
+        )
+        tokenRegistrar.registerOnColdLaunch()
 
         setContentView(R.layout.activity_main)
         host = findViewById(R.id.screen_host)
@@ -142,6 +146,22 @@ class MainActivity : ComponentActivity(), XoloNavigator {
             showSplash()
         } else {
             restoreScreen(savedInstanceState?.getString(KEY_SCREEN) ?: KEY_HOME)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (wasStopped) {
+            wasStopped = false
+            tokenRegistrar.registerOnResume()
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations && !recreatingForTheme) {
+            wasStopped = true
+            tokenRegistrar.markBackgrounded()
         }
     }
 
@@ -321,6 +341,7 @@ class MainActivity : ComponentActivity(), XoloNavigator {
     }
 
     override fun applyTheme() {
+        recreatingForTheme = true
         recreate()
     }
 

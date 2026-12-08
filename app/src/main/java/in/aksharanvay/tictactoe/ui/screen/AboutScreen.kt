@@ -1,6 +1,7 @@
 package `in`.aksharanvay.tictactoe.ui.screen
 
 import android.content.Context
+import android.graphics.Paint
 import android.view.View
 import android.view.animation.OvershootInterpolator
 import android.widget.ImageButton
@@ -18,11 +19,17 @@ class AboutScreen(
 
     private val ambient = findViewById<AmbientPlaygroundView>(R.id.about_ambient)
     private val logo = findViewById<ImageView>(R.id.about_logo)
+    private val website = findViewById<TextView>(R.id.about_website)
     private val version = findViewById<TextView>(R.id.about_version)
 
     init {
         ambient.setIntensity(0.5f)
         version.text = context.getString(R.string.version_format, BuildConfig.VERSION_NAME)
+        website.paintFlags = website.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+        website.setOnClickListener {
+            navigator.tapFeedback()
+            navigator.openUrl(context.getString(R.string.about_website_url))
+        }
         findViewById<ImageButton>(R.id.about_back).setOnClickListener {
             navigator.tapFeedback()
             navigator.goHome()
